@@ -1,0 +1,21 @@
+//this one grants you that you s3 bucket is acctually private but the cloudfront can read it and then serves it
+//we're doin this cuz cloudfront has the 'security' we need and its a best practic to keep your bucket private unless you need it
+
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Principal": {
+				"Service": "cloudfront.amazonaws.com"
+			},
+			"Action": "s3:GetObject",
+			"Resource": "arn:aws:s3:::react-site-thalinhos/*",
+			"Condition": {
+				"StringEquals": {
+					"AWS:SourceArn": "arn:aws:cloudfront::xxxx-xxxx-xxxx:distribution/E38T1AB0TPPS5X"
+				}
+			}
+		}
+	]
+}
